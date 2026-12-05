@@ -281,6 +281,8 @@ let timerMode = "stopwatch";
 let timerSeconds = 0;
 let remainingSeconds = 0;
 let timerInterval = null;
+let timerStartTime = null;
+let timerBaseSeconds = 0;
 let timerRunning = false;
 let sessionFinished = false;
 
@@ -507,11 +509,11 @@ function stopTimer() {
     clearInterval(timerInterval);
 
     timerInterval = null;
+    timerStartTime = null;
     timerRunning = false;
 
     startButton.disabled = false;
 }
-
 
 // 타이머 종료 후 기록 저장
 function finishTimer() {
@@ -568,17 +570,22 @@ function finishTimer() {
 }
 
 
-// 타이머 1초 진행
+// 타이머 진행
 function tickTimer() {
+    const elapsedSeconds = Math.floor(
+        (Date.now() - timerStartTime) / 1000
+    );
+
     if (timerMode === "stopwatch") {
-        timerSeconds += 1;
+        timerSeconds = timerBaseSeconds + elapsedSeconds;
 
     } else {
-        remainingSeconds -= 1;
+        remainingSeconds = Math.max(
+            0,
+            timerBaseSeconds - elapsedSeconds
+        );
 
         if (remainingSeconds <= 0) {
-            remainingSeconds = 0;
-
             updateTimerDisplay();
             finishTimer();
 
@@ -613,6 +620,12 @@ function startTimer() {
 
     timerMessage.textContent = "";
 
+    timerBaseSeconds = timerMode === "stopwatch"
+        ? timerSeconds
+        : remainingSeconds;
+
+    timerStartTime = Date.now();
+
     timerRunning = true;
     startButton.disabled = true;
 
@@ -622,6 +635,12 @@ function startTimer() {
 
 // 타이머 일시정지
 function pauseTimer() {
+    if (!timerRunning) {
+        return;
+    }
+
+    tickTimer();
+
     if (!timerRunning) {
         return;
     }
@@ -707,6 +726,13 @@ timerMinutes.addEventListener("change", () => {
 startButton.addEventListener("click", startTimer);
 
 pauseButton.addEventListener("click", pauseTimer);
+
+// 브라우저 화면이 다시 활성화되면 타이머 갱신
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && timerRunning) {
+        tickTimer();
+    }
+});
 
 resetButton.addEventListener("click", resetTimer);
 
