@@ -60,7 +60,7 @@ Study Log는 학습 시간과 일정을 체계적으로 관리할 수 있는 개
 
 ## 🖥️ 화면 구성
 
-- 로그인 및 회원가입
+- 로그인 화면
  <img width="1914" height="915" alt="image" src="https://github.com/user-attachments/assets/ec6868ca-931c-44fd-92d4-e917aab61a98" />
  
 - 메인 대시보드
