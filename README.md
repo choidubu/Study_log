@@ -62,12 +62,16 @@ Study Log는 학습 시간과 일정을 체계적으로 관리할 수 있는 개
 
 - 로그인 및 회원가입
  <img width="1914" height="915" alt="image" src="https://github.com/user-attachments/assets/ec6868ca-931c-44fd-92d4-e917aab61a98" />
+ 
 - 메인 대시보드
  <img width="1906" height="911" alt="image" src="https://github.com/user-attachments/assets/4c498127-ee39-4e13-ad44-9c81b6e6b188" />
+ 
 - 학습 타이머
   <img width="1177" height="550" alt="image" src="https://github.com/user-attachments/assets/8c66bbd8-87d4-407d-8396-2094e7720492" />
+  
 - 학습 캘린더
   <img width="1220" height="615" alt="image" src="https://github.com/user-attachments/assets/af0d9a38-99a6-4b56-a4d4-3f385bc5417a" />
+  
 - 학습 자료 관리
   <img width="1217" height="510" alt="image" src="https://github.com/user-attachments/assets/f9a17512-c38d-4737-aedd-3b8b40da28ab" />
 
